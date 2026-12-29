@@ -1,11 +1,100 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EmotionAI: find the feeling in a sentence</title>
+  <meta name="description" content="EmotionAI reads an English sentence and scores six emotions: sadness, joy, love, anger, fear and surprise.">
+  <meta name="theme-color" content="#111427">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='11' fill='none' stroke='%23a7b0ff' stroke-width='6'/></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/style.css">
 </head>
 <body>
-    <h1>App is working</h1>
+  <header class="topbar wrap">
+    <a class="brand" href="/">
+      <span class="brand-mark" aria-hidden="true"></span>
+      EmotionAI
+    </a>
+    <nav aria-label="Main">
+      <a href="#how">How it works</a>
+      <span class="status" id="status" data-state="checking" role="status">
+        <span class="dot" aria-hidden="true"></span>
+        <span id="statusText">Connecting</span>
+      </span>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero wrap" aria-labelledby="heroTitle">
+      <div class="intro">
+        <h1 id="heroTitle">EmotionAI finds the feeling in your words.</h1>
+        <p>Write a sentence in English. A BiGRU neural network scores it for sadness, joy, love, anger, fear and surprise.</p>
+      </div>
+
+      <div class="workspace">
+        <form class="composer" id="form" novalidate>
+          <label for="text">Your sentence</label>
+          <textarea id="text" maxlength="2000" rows="6"
+            placeholder="I can't believe they remembered my birthday"
+            aria-describedby="note counter error"></textarea>
+
+          <div class="meta">
+            <span id="note">Ctrl or ⌘ + Enter to analyze</span>
+            <span id="counter">0 / 2000</span>
+          </div>
+
+          <p class="error" id="error" role="alert" hidden></p>
+
+          <div class="actions">
+            <button type="submit" class="btn primary" id="analyze">
+              <span class="spinner" aria-hidden="true"></span>
+              <span id="analyzeLabel">Analyze emotion</span>
+            </button>
+            <button type="button" class="btn ghost" id="reset">Reset</button>
+          </div>
+
+          <div class="samples">
+            <h2>Try a sample</h2>
+            <div class="chips" id="samples"></div>
+          </div>
+        </form>
+
+        <section class="result" id="result" data-state="idle" aria-label="Result" tabindex="-1">
+          <div class="orb" aria-hidden="true">
+            <div class="ring" id="ring"></div>
+            <span class="face" id="face">💬</span>
+          </div>
+
+          <div class="verdict" aria-live="polite">
+            <h2 id="emotion">Waiting for a sentence</h2>
+            <p id="confidence">The scores for all six emotions will appear here.</p>
+          </div>
+
+          <ul class="bars" id="bars" aria-label="Probability for each emotion"></ul>
+          <p class="analyzed" id="analyzed" hidden></p>
+        </section>
+      </div>
+    </section>
+
+    <section class="how wrap" id="how" aria-labelledby="howTitle">
+      <h2 id="howTitle">From sentence to score</h2>
+      <ol>
+        <li><h3>Clean</h3><p>Your text is lowercased, and apostrophes, punctuation and extra spaces are removed.</p></li>
+        <li><h3>Encode</h3><p>Words become numbers using the tokenizer saved from training.</p></li>
+        <li><h3>Pad</h3><p>Every input is fitted to 50 positions, so very long text is cut off after that.</p></li>
+        <li><h3>Predict</h3><p>A bidirectional GRU reads the sequence both ways and scores six emotions.</p></li>
+      </ol>
+    </section>
+  </main>
+
+  <footer class="wrap">
+    <p>Scores are a model's estimate from one piece of text. They are not a psychological assessment.</p>
+  </footer>
+
+  <noscript><p class="wrap">Turn on JavaScript to analyze sentences.</p></noscript>
+  <script src="/static/script.js" defer></script>
 </body>
 </html>
